@@ -64,6 +64,9 @@ butonat.forEach((butoni) => {
 
             rreshti.querySelector(".statusi").dataset.status =
                 rezervimi.statusi;
+
+            rreshti.querySelector(".dorezo-librin").hidden = false;
+                butoni.hidden = true;
                 
             rreshti.querySelector(".afati-marrjes").textContent =
                 new Date(rezervimi.afatiMarrjes).toLocaleString("sq-AL");

@@ -10,6 +10,7 @@
     <title>Kërkesat për rezervim</title>
     <script th:src="@{/js/miratimet.js}" defer></script>
     <link rel="stylesheet" th:href="@{/css/katalogu.css}">
+    <script th:src="@{/js/dorezimet.js}" defer></script>
 </head>
 <body>
 
@@ -76,7 +77,17 @@
                             Mirato
                         </button>
 
-                        <span th:unless="${rezervimi.statusi() == 'NE_PRITJE'}">
+                        <button
+                            type="button"
+                            class="dorezo-librin"
+                            th:attr="data-rezervimi-id=${rezervimi.rezervimiId()}"
+                            th:hidden="${rezervimi.statusi() != 'MIRATUAR'}"
+                            disabled>
+                            Dorëzo librin
+                        </button>
+
+                        <span th:if="${rezervimi.statusi() != 'NE_PRITJE'
+                            and rezervimi.statusi() != 'MIRATUAR'}">
                             —
                         </span>
                     </td>
@@ -85,6 +96,7 @@
         </table>
 
         <p id="mesazhi-miratimit" role="status" aria-live="polite"></p>
+        <p id="mesazhi-dorezimit" role="status" aria-live="polite"></p>
 
         <a th:href="@{/katalogu}">Kthehu te katalogu</a>
     </main>
