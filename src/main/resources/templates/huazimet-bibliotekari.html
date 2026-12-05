@@ -7,6 +7,9 @@
     <title>Menaxhimi i huazimeve</title>
 
     <link rel="stylesheet" th:href="@{/css/katalogu.css}">
+    <meta name="_csrf" th:content="${_csrf.token}">
+    <meta name="_csrf_header" th:content="${_csrf.headerName}">
+    <script th:src="@{/js/kthimet.js}" defer></script>
 </head>
 <body>
 
@@ -33,45 +36,66 @@
                     <th scope="col">Afati i kthimit</th>
                     <th scope="col">Data e kthimit</th>
                     <th scope="col">Statusi</th>
+                    <th scope="col">Veprimi</th>
                 </tr>
             </thead>
 
-            <tbody>
-                <tr th:each="huazimi : ${huazimet}">
-                    <td th:text="${huazimi.huazimiId()}"></td>
+<tbody>
+    <tr th:each="huazimi : ${huazimet}">
+        <td th:text="${huazimi.huazimiId()}"></td>
 
-                    <td th:text="${huazimi.lexuesiEmail()}"></td>
+        <td th:text="${huazimi.lexuesiEmail()}"></td>
 
-                    <td th:text="${huazimi.titulli()}"></td>
+        <td th:text="${huazimi.titulli()}"></td>
 
-                    <td th:text="${huazimi.kodiKopjes()}"></td>
+        <td th:text="${huazimi.kodiKopjes()}"></td>
 
-                    <td th:text="${#temporals.format(
-                        huazimi.dataMarrjes(),
-                        'dd.MM.yyyy HH:mm'
-                    )}"></td>
+        <td th:text="${#temporals.format(
+            huazimi.dataMarrjes(),
+            'dd.MM.yyyy HH:mm'
+        )}"></td>
 
-                    <td th:text="${#temporals.format(
-                        huazimi.afatiKthimit(),
-                        'dd.MM.yyyy HH:mm'
-                    )}"></td>
+        <td th:text="${#temporals.format(
+            huazimi.afatiKthimit(),
+            'dd.MM.yyyy HH:mm'
+        )}"></td>
 
-                    <td th:text="${huazimi.dataKthimit() == null
-                        ? 'Ende pa kthyer'
-                        : #temporals.format(
-                            huazimi.dataKthimit(),
-                            'dd.MM.yyyy HH:mm'
-                        )}">
-                    </td>
+        <td
+            class="data-kthimit"
+            th:text="${huazimi.dataKthimit() == null
+                ? 'Ende pa kthyer'
+                : #temporals.format(
+                    huazimi.dataKthimit(),
+                    'dd.MM.yyyy HH:mm'
+                )}">
+        </td>
 
-                    <td th:text="${huazimi.dataKthimit() == null
-                        ? 'I huazuar'
-                        : 'I kthyer'}">
-                    </td>
-                </tr>
-            </tbody>
+        <td
+            class="statusi"
+            th:attr="data-status=${huazimi.dataKthimit() == null
+                ? 'AKTIV' : 'KTHYER'}"
+            th:text="${huazimi.dataKthimit() == null
+                ? 'I huazuar' : 'I kthyer'}">
+        </td>
+
+        <td>
+            <button
+                th:if="${huazimi.dataKthimit() == null}"
+                type="button"
+                class="kthe-librin"
+                th:attr="data-huazimi-id=${huazimi.huazimiId()}"
+                disabled>
+                Regjistro kthimin
+            </button>
+
+            <span th:unless="${huazimi.dataKthimit() == null}">
+                —
+            </span>
+        </td>
+    </tr>
+</tbody>
         </table>
-
+        <p id="mesazhi-kthimit" role="status" aria-live="polite"></p>
         <p>
             <a th:href="@{/katalogu}">Kthehu te katalogu</a>
         </p>

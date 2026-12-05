@@ -63,6 +63,127 @@ public class HuazimiService {
         );
     }, email);
 }
+
+@Transactional
+public Huazimi kthe(int huazimiId, String email) {
+
+    verifikoBibliotekarin(email);
+
+    Huazimi huazimi = verifikoHuaziminPerKthim(huazimiId);
+
+    Timestamp kohaKthimit = jdbc.queryForObject(
+            "SELECT CURRENT_TIMESTAMP",
+            Timestamp.class
+    );
+
+    if (kohaKthimit == null) {
+        throw new IllegalStateException(
+                "Koha e databazës nuk u lexua."
+        );
+    }
+
+    LocalDateTime dataKthimit = kohaKthimit.toLocalDateTime();
+
+    if (dataKthimit.isBefore(huazimi.dataMarrjes())) {
+        throw new ResponseStatusException(
+                HttpStatus.CONFLICT,
+                "Data e kthimit nuk mund të jetë para marrjes së librit."
+        );
+    }
+
+    int huazimeTeNdryshuara = jdbc.update(
+            """
+            UPDATE huazimet
+            SET data_kthimit = ?
+            WHERE huazimi_id = ?
+              AND data_kthimit IS NULL
+            """,
+            kohaKthimit,
+            huazimiId
+    );
+
+    if (huazimeTeNdryshuara != 1) {
+        throw new ResponseStatusException(
+                HttpStatus.CONFLICT,
+                "Kthimi i huazimit nuk mund të regjistrohet."
+        );
+    }
+
+    int kopjeTeNdryshuara = jdbc.update(
+            """
+            UPDATE kopjet
+            SET gjendja = 'E_DISPONUESHME'
+            WHERE kopje_id = ?
+              AND gjendja = 'E_HUAZUAR'
+              AND destinimi = 'HUAZIM'
+            """,
+            huazimi.kopjeId()
+    );
+
+    if (kopjeTeNdryshuara != 1) {
+        throw new ResponseStatusException(
+                HttpStatus.CONFLICT,
+                "Gjendja e kopjes nuk lejon regjistrimin e kthimit."
+        );
+    }
+
+    return new Huazimi(
+            huazimi.huazimiId(),
+            huazimi.rezervimiId(),
+            huazimi.lexuesiId(),
+            huazimi.kopjeId(),
+            huazimi.dataMarrjes(),
+            huazimi.afatiKthimit(),
+            dataKthimit
+    );
+}
+
+private Huazimi verifikoHuaziminPerKthim(int huazimiId) {
+
+    Huazimi huazimi = jdbc.query(
+            """
+            SELECT huazimi_id,
+                   rezervimi_id,
+                   lexuesi_id,
+                   kopje_id,
+                   data_marrjes,
+                   afati_kthimit,
+                   data_kthimit
+            FROM huazimet
+            WHERE huazimi_id = ?
+            FOR UPDATE
+            """,
+            (rs, rowNum) -> {
+                Timestamp kthimi = rs.getTimestamp("data_kthimit");
+
+                return new Huazimi(
+                        rs.getInt("huazimi_id"),
+                        rs.getObject("rezervimi_id", Integer.class),
+                        rs.getInt("lexuesi_id"),
+                        rs.getInt("kopje_id"),
+                        rs.getTimestamp("data_marrjes").toLocalDateTime(),
+                        rs.getTimestamp("afati_kthimit").toLocalDateTime(),
+                        kthimi == null ? null : kthimi.toLocalDateTime()
+                );
+            },
+            huazimiId
+    ).stream().findFirst().orElseThrow(
+            () -> new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Huazimi nuk ekziston."
+            )
+    );
+
+    if (huazimi.dataKthimit() != null) {
+        throw new ResponseStatusException(
+                HttpStatus.CONFLICT,
+                "Kthimi i këtij libri është regjistruar tashmë."
+        );
+    }
+
+    return huazimi;
+}
+
 public List<HuazimDetaje> listoPerBibliotekarin(String email) {
 
     verifikoBibliotekarin(email);
@@ -246,7 +367,7 @@ public Huazimi dorezo(int rezervimiId, String email) {
     if (numri == null || numri == 0) {
         throw new ResponseStatusException(
                 HttpStatus.FORBIDDEN,
-                "Vetëm bibliotekari mund të regjistrojë dorëzimin e librit."
+                "Ky veprim lejohet vetëm për bibliotekarin."
         );
     }
    }

@@ -36,4 +36,16 @@ public class HuazimiController {
                 .status(HttpStatus.CREATED)
                 .body(huazimi);
     }
+    @PostMapping("/{huazimiId}/kthe")
+public ResponseEntity<Huazimi> kthe(
+        @PathVariable("huazimiId") int huazimiId,
+        Principal principal
+) {
+    Huazimi huazimi = huazimiService.kthe(
+            huazimiId,
+            principal.getName()
+    );
+
+    return ResponseEntity.ok(huazimi);
+}
 }
