@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="sq" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Njoftim — Biblioteka digjitale</title>
+
+    <link rel="stylesheet" th:href="@{/css/katalogu.css}">
+</head>
+<body>
+
+    <header>
+        <h1>Biblioteka digjitale</h1>
+        <p>Njoftim i sistemit</p>
+    </header>
+
+    <main th:switch="${status}">
+
+        <section th:case="403">
+            <h2>Veprimi nuk u lejua</h2>
+            <p>
+                Kontrollo llogarinë me të cilën je kyçur.
+                Përpara se të provosh përsëri, rifresko faqen.
+            </p>
+        </section>
+
+        <section th:case="404">
+            <h2>Faqja nuk u gjet</h2>
+            <p>
+                Kontrollo adresën që ke hapur
+                ose kthehu te katalogu i bibliotekës.
+            </p>
+        </section>
+
+        <section th:case="500">
+            <h2>Problem gjatë përpunimit</h2>
+            <p>
+                Kërkesa nuk mund të përpunohej për momentin.
+                Provo përsëri më vonë.
+            </p>
+        </section>
+
+        <section th:case="*">
+            <h2>Ndodhi një gabim</h2>
+            <p>
+                Kthehu te katalogu për të vazhduar përdorimin
+                e bibliotekës.
+            </p>
+        </section>
+
+        <p>
+            <a th:href="@{/katalogu}">Kthehu te katalogu</a>
+        </p>
+
+        <p th:if="${status == 403}">
+            <a th:href="@{/hyrja}">Hyr në llogari</a>
+        </p>
+
+    </main>
+
+</body>
+</html>
