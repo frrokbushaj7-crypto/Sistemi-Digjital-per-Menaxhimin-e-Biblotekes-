@@ -79,7 +79,7 @@ CREATE TABLE `librat` (
   `titulli` varchar(255) NOT NULL,
   `permbledhja` text DEFAULT NULL,
   `gjuha` varchar(50) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `librat`
