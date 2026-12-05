@@ -16,6 +16,7 @@ import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.frrok.bibloteka.model.Huazimi;
+import com.frrok.bibloteka.model.HuazimDetaje;
 
 @Service
 public class HuazimiService {
@@ -25,6 +26,79 @@ public class HuazimiService {
     public HuazimiService(JdbcTemplate jdbc) {
         this.jdbc = jdbc;
     }
+
+    public List<HuazimDetaje> listoPerLexuesin(String email) {
+
+    String sql = """
+            SELECT h.huazimi_id,
+                   p.email AS lexuesi_email,
+                   l.titulli,
+                   k.kodi_kopjes,
+                   h.data_marrjes,
+                   h.afati_kthimit,
+                   h.data_kthimit
+            FROM huazimet h
+            JOIN perdoruesit p
+                ON p.perdoruesi_id = h.lexuesi_id
+            JOIN kopjet k
+                ON k.kopje_id = h.kopje_id
+            JOIN librat l
+                ON l.libri_id = k.libri_id
+            WHERE p.email = ?
+              AND p.roli = 'LEXUES'
+            ORDER BY h.data_marrjes DESC, h.huazimi_id DESC
+            """;
+
+    return jdbc.query(sql, (rs, rowNum) -> {
+        Timestamp kthimi = rs.getTimestamp("data_kthimit");
+
+        return new HuazimDetaje(
+                rs.getInt("huazimi_id"),
+                rs.getString("lexuesi_email"),
+                rs.getString("titulli"),
+                rs.getString("kodi_kopjes"),
+                rs.getTimestamp("data_marrjes").toLocalDateTime(),
+                rs.getTimestamp("afati_kthimit").toLocalDateTime(),
+                kthimi == null ? null : kthimi.toLocalDateTime()
+        );
+    }, email);
+}
+public List<HuazimDetaje> listoPerBibliotekarin(String email) {
+
+    verifikoBibliotekarin(email);
+
+    String sql = """
+            SELECT h.huazimi_id,
+                   p.email AS lexuesi_email,
+                   l.titulli,
+                   k.kodi_kopjes,
+                   h.data_marrjes,
+                   h.afati_kthimit,
+                   h.data_kthimit
+            FROM huazimet h
+            JOIN perdoruesit p
+                ON p.perdoruesi_id = h.lexuesi_id
+            JOIN kopjet k
+                ON k.kopje_id = h.kopje_id
+            JOIN librat l
+                ON l.libri_id = k.libri_id
+            ORDER BY h.data_marrjes DESC, h.huazimi_id DESC
+            """;
+
+    return jdbc.query(sql, (rs, rowNum) -> {
+        Timestamp kthimi = rs.getTimestamp("data_kthimit");
+
+        return new HuazimDetaje(
+                rs.getInt("huazimi_id"),
+                rs.getString("lexuesi_email"),
+                rs.getString("titulli"),
+                rs.getString("kodi_kopjes"),
+                rs.getTimestamp("data_marrjes").toLocalDateTime(),
+                rs.getTimestamp("afati_kthimit").toLocalDateTime(),
+                kthimi == null ? null : kthimi.toLocalDateTime()
+        );
+    });
+}
     @Transactional
 public Huazimi dorezo(int rezervimiId, String email) {
 
@@ -205,7 +279,7 @@ public Huazimi dorezo(int rezervimiId, String email) {
                     HttpStatus.NOT_FOUND,
                     "Rezervimi nuk ekziston."
             )
-    );
+  );
 
     if (!"MIRATUAR".equals(rezervimi.statusi())
             || rezervimi.kopjeId() == null

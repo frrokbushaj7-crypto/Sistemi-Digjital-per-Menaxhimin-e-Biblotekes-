@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="sq" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Menaxhimi i huazimeve</title>
+
+    <link rel="stylesheet" th:href="@{/css/katalogu.css}">
+</head>
+<body>
+
+    <header>
+        <h1>Biblioteka digjitale</h1>
+        <p>Menaxhimi i huazimeve</p>
+    </header>
+
+    <main>
+        <h2>Huazimet e lexuesve</h2>
+
+        <p th:if="${#lists.isEmpty(huazimet)}">
+            Aktualisht nuk ka huazime të regjistruara.
+        </p>
+
+        <table th:unless="${#lists.isEmpty(huazimet)}">
+            <thead>
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Lexuesi</th>
+                    <th scope="col">Libri</th>
+                    <th scope="col">Kodi i kopjes</th>
+                    <th scope="col">Data e marrjes</th>
+                    <th scope="col">Afati i kthimit</th>
+                    <th scope="col">Data e kthimit</th>
+                    <th scope="col">Statusi</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="huazimi : ${huazimet}">
+                    <td th:text="${huazimi.huazimiId()}"></td>
+
+                    <td th:text="${huazimi.lexuesiEmail()}"></td>
+
+                    <td th:text="${huazimi.titulli()}"></td>
+
+                    <td th:text="${huazimi.kodiKopjes()}"></td>
+
+                    <td th:text="${#temporals.format(
+                        huazimi.dataMarrjes(),
+                        'dd.MM.yyyy HH:mm'
+                    )}"></td>
+
+                    <td th:text="${#temporals.format(
+                        huazimi.afatiKthimit(),
+                        'dd.MM.yyyy HH:mm'
+                    )}"></td>
+
+                    <td th:text="${huazimi.dataKthimit() == null
+                        ? 'Ende pa kthyer'
+                        : #temporals.format(
+                            huazimi.dataKthimit(),
+                            'dd.MM.yyyy HH:mm'
+                        )}">
+                    </td>
+
+                    <td th:text="${huazimi.dataKthimit() == null
+                        ? 'I huazuar'
+                        : 'I kthyer'}">
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>
+            <a th:href="@{/katalogu}">Kthehu te katalogu</a>
+        </p>
+    </main>
+
+</body>
+</html>

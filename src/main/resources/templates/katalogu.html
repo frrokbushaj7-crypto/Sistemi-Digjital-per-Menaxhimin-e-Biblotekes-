@@ -32,6 +32,18 @@
     <main>
         <h2>Katalogu i librave</h2>
 
+        <p th:if="${lexues}">
+            <a th:href="@{/lexuesi/huazimet}">
+                Huazimet e mia
+            </a>
+        </p>
+
+        <p th:if="${bibliotekar}">
+            <a th:href="@{/bibliotekari/huazimet}">
+                Menaxho huazimet
+            </a>
+        </p>
+
         <p th:if="${bibliotekar}">
             <a th:href="@{/librat/shto}">Shto libër</a>
         </p>
