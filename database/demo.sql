@@ -1,7 +1,7 @@
--- Te dhena vetem per demonstrimin lokal te Raportit Teknik 2.
--- Importo fillimisht bibloteka.sql dhe nise aplikacionin me profilin demo.
+-- Te dhena vetem per demonstrimin lokal te aplikacionit.
+-- Ne phpMyAdmin zgjidh databazen ku u importua bibloteka.sql.
+-- Nise aplikacionin me profilin demo perpara ekzekutimit te ketij skedari.
 -- Llogarite demo krijohen nga DemoDataConfig me fjalekalimet e mjedisit.
-USE bibloteka;
 
 INSERT INTO paketat (
     emri, afati_huazimit_dite, lejon_shkarkime,

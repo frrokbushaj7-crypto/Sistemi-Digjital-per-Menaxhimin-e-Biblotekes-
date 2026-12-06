@@ -57,7 +57,7 @@ serverin e përfshirë në XAMPP.
 ## Përgatitja e databazës
 
 1. Aktivizoni serverin e databazës. Konfigurimi lokal përdor portën **3306**.
-2. Krijoni një databazë bosh me emrin `bibloteka`.
+2. Krijoni një databazë bosh me emrin `bibloteka` dhe collation `utf8mb4_unicode_ci`.
 3. Në phpMyAdmin, zgjidhni databazën dhe importoni `database/bibloteka.sql`.
 
 Eksporti përmban shtatë tabela dhe dy libra testues. Importimi bëhet në
@@ -108,7 +108,9 @@ Profili `demo` krijon ose përditëson vetëm llogaritë:
 Fjalëkalimet ruhen si hash BCrypt. Këto llogari shënohen si të verifikuara
 për demonstrim; dërgimi i emailit real ende nuk është implementuar.
 
-Pasi aplikacioni të niset, ekzekutoni `database/demo.sql` në phpMyAdmin.
+Pasi aplikacioni të niset, në phpMyAdmin zgjidhni të njëjtën
+databazë që përdor aplikacioni (si parazgjedhje `bibloteka`)
+dhe importoni `database/demo.sql`.
 Ky skedar përgatit paketën bazë, kopjen `LIB-0001` të librit 1 dhe një
 abonim aktiv testues për lexuesin. Abonimi aktivizohet manualisht,
 pa kryer pagesë reale. Komandat shmangin dyfishimin gjatë përsëritjes.
