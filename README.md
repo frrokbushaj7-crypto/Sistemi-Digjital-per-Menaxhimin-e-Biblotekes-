@@ -5,7 +5,7 @@ Projekt individual për lëndën **Projekt – Praktikë Profesionale**.
 **Studenti:** Frrok Bushaj  
 **Profesori:** Prof. Ass. Dr. Endrit Fetahi
 
-## Gjendja aktuale — Raporti Teknik 3
+## Gjendja aktuale — Raporti Teknik 4
 
 Është zhvilluar ndërfaqja web me HTML, CSS, JavaScript dhe Thymeleaf,
 e lidhur me backend-in Spring Boot dhe databazën MariaDB.
@@ -18,6 +18,9 @@ Funksionet e realizuara përmes ndërfaqes janë:
 - Kërkesa për rezervim nga lexuesi me abonim aktiv.
 - Shfaqja dhe miratimi i kërkesave nga bibliotekari.
 - Shfaqja e rezervimeve personale, statusit dhe afatit të marrjes.
+- Regjistrimi i dorëzimit të librit dhe fillimi i afatit të huazimit.
+- Shfaqja e huazimeve personale për lexuesin dhe e të gjitha huazimeve për bibliotekarin.
+- Regjistrimi i kthimit të librit dhe përditësimi i kopjes si e disponueshme.
 
 Janë përmirësuar formularët, butonat dhe navigimi.
 Statuset e rezervimeve dallohen me ngjyra.
@@ -31,10 +34,11 @@ API-ja mbështet gjithashtu kërkimin e librit sipas ID-së.
 Validimi dhe kontrolli i të drejtave zbatohen në backend.
 
 Për fazat e ardhshme mbeten regjistrimi publik dhe verifikimi real
-me email, menaxhimi i marrjes dhe kthimit të librave, zgjatjet,
+me email, zgjatjet,
 gjobat, njoftimet, pagesat, materialet digjitale, shitjet,
 donacionet dhe backup-i automatik. Përditësimi/fshirja e librave
 dhe kërkimi tekstual ende nuk janë implementuar.
+
 
 ## Teknologjitë
 
@@ -62,10 +66,14 @@ databazë bosh; për një databazë ekzistuese nuk nevojitet riimportimi.
 Konfigurimi i parazgjedhur është:
 
 ```properties
-spring.datasource.url=jdbc:mariadb://127.0.0.1:3306/bibloteka
+spring.datasource.url=${DB_URL:jdbc:mariadb://127.0.0.1:3306/bibloteka}
 spring.datasource.username=${DB_USERNAME:root}
 spring.datasource.password=${DB_PASSWORD:}
+server.port=${PORT:8080}
 ```
+Konfigurimi mund të ndryshohet përmes variablave të mjedisit
+DB_URL, DB_USERNAME, DB_PASSWORD dhe PORT. Pa ndryshime, aplikacioni
+përdor databazën lokale bibloteka në portën 3306 dhe shërben në portën 8080.
 
 Nëse përdoruesi i databazës ka kredenciale të tjera, caktoni `DB_USERNAME`
 dhe `DB_PASSWORD` në mjedisin e terminalit përpara nisjes.
@@ -114,11 +122,33 @@ Faqet kryesore janë:
 - `/librat/shto` — shtimi i librit nga bibliotekari.
 - `/bibliotekari/rezervimet` — menaxhimi i rezervimeve.
 - `/lexuesi/rezervimet` — rezervimet personale të lexuesit.
+- `/lexuesi/huazimet` — huazimet personale të lexuesit.
+- `/bibliotekari/huazimet` — shfaqja e huazimeve dhe regjistrimi i kthimeve nga bibliotekari.
 
 Endpoint-i `/api/librat` kthen listën e librave në format JSON.
 
 Për ndalje përdorni Ctrl + C dhe, nëse pyet terminali,
 përgjigjuni `Y`.
+
+### Përpilimi dhe nisja nga JAR
+
+Pasi të jenë përgatitur databaza dhe llogaritë demo sipas hapave
+më lart, projekti mund të ndërtohet me:
+
+```powershell
+.\mvnw.cmd clean package
+```
+
+Pastaj aplikacioni niset me:
+
+```powershell
+java -jar ".\target\bibloteka-0.0.1-SNAPSHOT.jar"
+```
+
+Serveri i databazës duhet të jetë aktiv. Pas nisjes, katalogu
+hapet në http://localhost:8080/katalogu.
+
+Për ndaljen e aplikacionit përdorni Ctrl + C.
 
 ## Endpoint-et
 
@@ -130,6 +160,8 @@ përgjigjuni `Y`.
 | GET | `/api/csrf` | Publike | Tokeni CSRF dhe emri i header-it |
 | POST | `/api/rezervimet` | Lexues me abonim aktiv | 201; kërkesë e përsëritur 409 |
 | POST | `/api/rezervimet/{id}/mirato` | Bibliotekar | 200; mungesë 404 ose konflikt 409 |
+| POST | `/api/huazimet/nga-rezervimi/{rezervimiId}` | Bibliotekar | 201, krijon huazimin; 404 ose 409 kur rezervimi nuk mund të përdoret |
+| POST | `/api/huazimet/{huazimiId}/kthe` | Bibliotekar | 200, regjistron kthimin; 404 kur mungon huazimi ose 409 kur kthimi nuk lejohet |
 
 Shembull për `POST /api/librat`:
 
@@ -181,3 +213,4 @@ Ende nuk janë kryer teste ngarkese me shumë klientë njëkohësisht.
 - [Raporti Teknik 3 në Word](Raporti_Teknik_3.docx)
 - [Skema SQL dhe librat fillestarë](database/bibloteka.sql)
 - [Të dhënat ndihmëse demo](database/demo.sql)
+- [Rastet dhe rezultatet e testimit](docs/testimi.md)
