@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="sq" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Menaxhimi i kopjeve</title>
+
+    <link rel="stylesheet" th:href="@{/css/katalogu.css}">
+</head>
+<body>
+
+    <header>
+        <h1>Biblioteka digjitale</h1>
+        <p>Menaxhimi i kopjeve fizike</p>
+    </header>
+
+    <main>
+        <h2 th:text="${libri.titulli()}"></h2>
+
+        <p
+            th:if="${mesazhi != null}"
+            th:text="${mesazhi}"
+            role="status">
+        </p>
+
+        <h3>Shto kopje fizike</h3>
+
+        <form
+            th:action="@{/librat/{id}/kopjet(id=${libri.libriId()})}"
+            th:object="${kerkesa}"
+            method="post">
+
+            <div
+                th:if="${#fields.hasGlobalErrors()}"
+                class="gabim-formulari"
+                role="alert">
+
+                <p
+                    th:each="gabimi : ${#fields.globalErrors()}"
+                    th:text="${gabimi}">
+                </p>
+            </div>
+
+            <div>
+                <label for="kodiKopjes">Kodi i kopjes</label>
+
+                <input
+                    type="text"
+                    th:field="*{kodiKopjes}"
+                    maxlength="50"
+                    required>
+
+                <p
+                    th:if="${#fields.hasErrors('kodiKopjes')}"
+                    th:errors="*{kodiKopjes}"
+                    class="gabim-formulari"
+                    role="alert">
+                </p>
+            </div>
+
+            <div>
+                <label for="destinimi">Destinimi</label>
+
+                <select th:field="*{destinimi}" required>
+                    <option value="HUAZIM">Për huazim</option>
+                    <option value="SHITJE">Për shitje</option>
+                </select>
+
+                <p
+                    th:if="${#fields.hasErrors('destinimi')}"
+                    th:errors="*{destinimi}"
+                    class="gabim-formulari"
+                    role="alert">
+                </p>
+            </div>
+
+            <button type="submit">Ruaj kopjen</button>
+        </form>
+
+        <h3 class="ndarja-kopjeve">Kopjet e regjistruara</h3>
+
+        <p th:if="${#lists.isEmpty(kopjet)}">
+            Ky libër ende nuk ka kopje të regjistruara.
+        </p>
+
+        <table th:unless="${#lists.isEmpty(kopjet)}">
+            <thead>
+                <tr>
+                    <th scope="col">Kodi i kopjes</th>
+                    <th scope="col">Gjendja</th>
+                    <th scope="col">Destinimi</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="kopja : ${kopjet}">
+                    <td th:text="${kopja.kodiKopjes()}"></td>
+
+                    <td
+                        class="statusi"
+                        th:attr="data-status=${kopja.gjendja()}"
+                        th:text="${#strings.replace(
+                            kopja.gjendja(), '_', ' '
+                        )}">
+                    </td>
+
+                    <td th:text="${kopja.destinimi() == 'HUAZIM'
+                        ? 'Për huazim' : 'Për shitje'}">
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>
+            <a th:href="@{/katalogu}">Kthehu te katalogu</a>
+        </p>
+    </main>
+
+</body>
+</html>

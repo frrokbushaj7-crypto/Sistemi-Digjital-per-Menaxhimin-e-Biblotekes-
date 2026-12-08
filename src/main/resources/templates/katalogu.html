@@ -70,6 +70,7 @@
                     <th>Titulli</th>
                     <th>Përmbledhja</th>
                     <th>Gjuha</th>
+                    <th th:if="${bibliotekar}">Kopjet</th>
                     <th th:if="${lexues}">Rezervimi</th>
                 </tr>
             </thead>
@@ -79,6 +80,14 @@
                     <td th:text="${libri.titulli()}"></td>
                     <td th:text="${libri.permbledhja()}"></td>
                     <td th:text="${libri.gjuha()}"></td>
+
+                    <td th:if="${bibliotekar}">
+                        <a
+                            class="butoni-kopjet"
+                            th:href="@{/librat/{id}/kopjet(id=${libri.libriId()})}">
+                            Menaxho kopjet
+                        </a>
+                    </td>
 
                     <td th:if="${lexues}">
                         <button

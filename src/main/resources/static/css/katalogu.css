@@ -222,3 +222,51 @@ header > div button:hover:not(:disabled) {
         width: 100%;
     }
 }
+
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #9aaa9f;
+    border-radius: 6px;
+    font: inherit;
+    background: white;
+    color: inherit;
+}
+
+.butoni-kopjet {
+    display: inline-block;
+    padding: 10px 14px;
+    border-radius: 6px;
+    background: #234b3b;
+    color: white;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.butoni-kopjet:hover {
+    background: #17392b;
+}
+
+.gabim-formulari {
+    color: #9a2222;
+    font-weight: bold;
+}
+
+.ndarja-kopjeve {
+    margin-top: 32px;
+}
+
+.statusi[data-status="E_DISPONUESHME"] {
+    color: #205333;
+    background: #e8f4eb;
+}
+
+.statusi[data-status="E_REZERVUAR"] {
+    color: #754400;
+    background: #fff4d6;
+}
+
+.statusi[data-status="E_HUAZUAR"] {
+    color: #194f7d;
+    background: #eaf2fb;
+}
