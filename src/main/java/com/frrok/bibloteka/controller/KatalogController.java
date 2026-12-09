@@ -22,9 +22,9 @@ public class KatalogController {
                 Authentication authentication
         ) {
             model.addAttribute(
-                    "librat",
-                    libriRepository.gjejTeGjithe()
-            );
+                "librat",
+                libriRepository.gjejKatalogun()
+        );
 
             model.addAttribute(
                     "email",

@@ -10,6 +10,7 @@ import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.stereotype.Repository;
 
 import com.frrok.bibloteka.model.Libri;
+import com.frrok.bibloteka.model.LibriKatalog;
 
 @Repository
 public class LibriRepository {
@@ -88,4 +89,41 @@ public class LibriRepository {
 
         return new Libri(id.intValue(), titulli, permbledhja, gjuha);
     }
+
+    public List<LibriKatalog> gjejKatalogun() {
+    String sql = """
+            SELECT l.libri_id,
+                   l.titulli,
+                   l.permbledhja,
+                   l.gjuha,
+                   COUNT(k.kopje_id) AS kopje_per_huazim,
+                   SUM(
+                       CASE
+                           WHEN k.gjendja = 'E_DISPONUESHME'
+                           THEN 1
+                           ELSE 0
+                       END
+                   ) AS kopje_te_disponueshme
+            FROM librat l
+            LEFT JOIN kopjet k
+                ON k.libri_id = l.libri_id
+               AND k.destinimi = 'HUAZIM'
+            GROUP BY l.libri_id,
+                     l.titulli,
+                     l.permbledhja,
+                     l.gjuha
+            ORDER BY l.libri_id
+            """;
+
+    return jdbcTemplate.query(sql, (rs, rowNum) ->
+            new LibriKatalog(
+                    rs.getInt("libri_id"),
+                    rs.getString("titulli"),
+                    rs.getString("permbledhja"),
+                    rs.getString("gjuha"),
+                    rs.getInt("kopje_per_huazim"),
+                    rs.getInt("kopje_te_disponueshme")
+            )
+    );
+}
 }
