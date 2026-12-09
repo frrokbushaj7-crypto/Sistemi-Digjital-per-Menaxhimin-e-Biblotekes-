@@ -21,6 +21,8 @@ Funksionet e realizuara përmes ndërfaqes janë:
 - Regjistrimi i dorëzimit të librit dhe fillimi i afatit të huazimit.
 - Shfaqja e huazimeve personale për lexuesin dhe e të gjitha huazimeve për bibliotekarin.
 - Regjistrimi i kthimit të librit dhe përditësimi i kopjes si e disponueshme.
+- Regjistrimi dhe shfaqja e kopjeve fizike nga bibliotekari, me kod unik dhe destinim HUAZIM ose SHITJE.
+- Shfaqja në katalog e kopjeve të lira dhe numrit të përgjithshëm të kopjeve për huazim.
 
 Janë përmirësuar formularët, butonat dhe navigimi.
 Statuset e rezervimeve dallohen me ngjyra.
@@ -126,6 +128,7 @@ Faqet kryesore janë:
 - `/lexuesi/rezervimet` — rezervimet personale të lexuesit.
 - `/lexuesi/huazimet` — huazimet personale të lexuesit.
 - `/bibliotekari/huazimet` — shfaqja e huazimeve dhe regjistrimi i kthimeve nga bibliotekari.
+- `/librat/{libriId}/kopjet` — shfaqja dhe shtimi i kopjeve fizike nga bibliotekari.
 
 Endpoint-i `/api/librat` kthen listën e librave në format JSON.
 
@@ -164,6 +167,7 @@ Për ndaljen e aplikacionit përdorni Ctrl + C.
 | POST | `/api/rezervimet/{id}/mirato` | Bibliotekar | 200; mungesë 404 ose konflikt 409 |
 | POST | `/api/huazimet/nga-rezervimi/{rezervimiId}` | Bibliotekar | 201, krijon huazimin; 404 ose 409 kur rezervimi nuk mund të përdoret |
 | POST | `/api/huazimet/{huazimiId}/kthe` | Bibliotekar | 200, regjistron kthimin; 404 kur mungon huazimi ose 409 kur kthimi nuk lejohet |
+| POST | `/api/librat/{libriId}/kopjet` | Bibliotekar | 201; validim 400; libër i munguar 404; kod i përsëritur 409 |
 
 Shembull për `POST /api/librat`:
 
@@ -205,8 +209,14 @@ Janë kryer prova manuale me shfletues dhe PowerShell:
 - Ndalim i miratimit të përsëritur me 409.
 - Skadim automatik dhe kthim i kopjes në `E_DISPONUESHME`,
   pasi afati i rezervimit testues u shkurtua vetëm për provë.
+- Shtimi i kopjes nga formulari dhe refuzimi i kodit të përsëritur.
+- Ndalimi i qasjes së lexuesit në faqen e menaxhimit të kopjeve.
+- Kontrolli i disponueshmërisë gjatë kërkesës, miratimit, dorëzimit dhe kthimit të librit.
 
-Ende nuk janë kryer teste ngarkese me shumë klientë njëkohësisht.
+Më 9 dhjetor 2026, komanda `.\mvnw.cmd clean package` përfundoi
+me BUILD SUCCESS. Testi ekzistues contextLoads kaloi pa gabime.
+JAR-i i rindërtuar u nis dhe u kontrolluan katalogu, hyrja dhe
+lista e kopjeve. Provat shtesë dokumentohen në Raportin Teknik 4.
 
 ## Dokumentacioni
 
@@ -216,3 +226,4 @@ Ende nuk janë kryer teste ngarkese me shumë klientë njëkohësisht.
 - [Skema SQL dhe librat fillestarë](database/bibloteka.sql)
 - [Të dhënat ndihmëse demo](database/demo.sql)
 - [Rastet dhe rezultatet e testimit](docs/testimi.md)
+- [Raporti Teknik 4 në Word](Raporti_Teknik_4.docx)
