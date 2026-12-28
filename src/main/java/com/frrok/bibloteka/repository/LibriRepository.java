@@ -91,6 +91,12 @@ public class LibriRepository {
     }
 
     public List<LibriKatalog> gjejKatalogun() {
+    return gjejKatalogun("");
+}
+
+public List<LibriKatalog> gjejKatalogun(String kerkimi) {
+    String teksti = kerkimi == null ? "" : kerkimi.strip();
+    String modeliKerkimit = "%" + teksti + "%";
     String sql = """
             SELECT l.libri_id,
                    l.titulli,
@@ -107,23 +113,25 @@ public class LibriRepository {
             FROM librat l
             LEFT JOIN kopjet k
                 ON k.libri_id = l.libri_id
-               AND k.destinimi = 'HUAZIM'
-            GROUP BY l.libri_id,
+                        AND k.destinimi = 'HUAZIM'
+            WHERE l.titulli LIKE ?
+            GROUP BY l.libri_id,               
                      l.titulli,
                      l.permbledhja,
                      l.gjuha
             ORDER BY l.libri_id
             """;
 
-    return jdbcTemplate.query(sql, (rs, rowNum) ->
-            new LibriKatalog(
-                    rs.getInt("libri_id"),
-                    rs.getString("titulli"),
-                    rs.getString("permbledhja"),
-                    rs.getString("gjuha"),
-                    rs.getInt("kopje_per_huazim"),
-                    rs.getInt("kopje_te_disponueshme")
-            )
-    );
+        return jdbcTemplate.query(sql, (rs, rowNum) ->
+                new LibriKatalog(
+                        rs.getInt("libri_id"),
+                        rs.getString("titulli"),
+                        rs.getString("permbledhja"),
+                        rs.getString("gjuha"),
+                        rs.getInt("kopje_per_huazim"),
+                        rs.getInt("kopje_te_disponueshme")
+                ),
+                modeliKerkimit
+        );
 }
 }

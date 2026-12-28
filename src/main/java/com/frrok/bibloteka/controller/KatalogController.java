@@ -6,6 +6,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
 import com.frrok.bibloteka.repository.LibriRepository;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 public class KatalogController {
