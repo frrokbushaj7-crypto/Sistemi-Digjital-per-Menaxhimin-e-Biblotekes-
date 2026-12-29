@@ -19,12 +19,13 @@ public class KatalogController {
 
     @GetMapping({"/", "/katalogu"})
         public String shfaqKatalogun(
+                @RequestParam(name = "q", defaultValue = "") String kerkimi,
                 Model model,
                 Authentication authentication
         ) {
             model.addAttribute(
                 "librat",
-                libriRepository.gjejKatalogun()
+                libriRepository.gjejKatalogun(kerkimi.strip())
         );
 
             model.addAttribute(
@@ -54,7 +55,9 @@ public class KatalogController {
 
             model.addAttribute("lexues", lexues);
 
-            return "katalogu";
+            model.addAttribute("kerkimi", kerkimi.strip());
+
+                return "katalogu";
         }
     
         @GetMapping("/hyrja")

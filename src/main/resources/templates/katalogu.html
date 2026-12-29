@@ -31,7 +31,21 @@
 
     <main>
         <h2>Katalogu i librave</h2>
+        <form th:action="@{/katalogu}" method="get">
+            <label for="kerkimi">Kërko sipas titullit</label>
 
+            <input
+                type="search"
+                id="kerkimi"
+                name="q"
+                th:value="${kerkimi}"
+                maxlength="255"
+                placeholder="Shkruaj një pjesë të titullit">
+
+            <button type="submit">Kërko</button>
+
+            <a th:href="@{/katalogu}">Shfaq të gjithë librat</a>
+        </form>
         <p th:if="${lexues}">
             <a th:href="@{/lexuesi/huazimet}">
                 Huazimet e mia
@@ -60,8 +74,11 @@
             </a>
         </p>
 
-        <p th:if="${#lists.isEmpty(librat)}">
-            Aktualisht nuk ka libra në katalog.
+        <p
+            th:if="${#lists.isEmpty(librat)}"
+            th:text="${#strings.isEmpty(kerkimi)
+                ? 'Aktualisht nuk ka libra në katalog.'
+                : 'Nuk u gjet asnjë libër për këtë kërkim.'}">
         </p>
 
         <table th:unless="${#lists.isEmpty(librat)}">
