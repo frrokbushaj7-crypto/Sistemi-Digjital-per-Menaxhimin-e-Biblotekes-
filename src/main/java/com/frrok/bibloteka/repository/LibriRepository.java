@@ -21,6 +21,17 @@ public class LibriRepository {
         this.jdbcTemplate = jdbcTemplate;
     }
 
+    public List<String> gjejGjuhet() {
+    String sql = """
+            SELECT DISTINCT TRIM(gjuha) AS gjuha
+            FROM librat
+            WHERE TRIM(gjuha) <> ''
+            ORDER BY gjuha
+            """;
+
+    return jdbcTemplate.queryForList(sql, String.class);
+}
+
     public List<Libri> gjejTeGjithe() {
         String sql = """
                 SELECT libri_id, titulli, permbledhja, gjuha
@@ -95,6 +106,14 @@ public class LibriRepository {
 }
 
 public List<LibriKatalog> gjejKatalogun(String kerkimi) {
+    return gjejKatalogun(kerkimi, "");
+}
+
+public List<LibriKatalog> gjejKatalogun(
+        String kerkimi,
+        String gjuha
+) {
+    String gjuhaPastruar = gjuha == null ? "" : gjuha.strip();
     String teksti = kerkimi == null ? "" : kerkimi.strip();
     String modeliKerkimit = "%" + teksti + "%";
     String sql = """
@@ -115,6 +134,7 @@ public List<LibriKatalog> gjejKatalogun(String kerkimi) {
                 ON k.libri_id = l.libri_id
                         AND k.destinimi = 'HUAZIM'
             WHERE l.titulli LIKE ?
+                AND (? = '' OR TRIM(l.gjuha) = ?)
             GROUP BY l.libri_id,               
                      l.titulli,
                      l.permbledhja,
@@ -131,7 +151,9 @@ public List<LibriKatalog> gjejKatalogun(String kerkimi) {
                         rs.getInt("kopje_per_huazim"),
                         rs.getInt("kopje_te_disponueshme")
                 ),
-                modeliKerkimit
+                modeliKerkimit,
+                gjuhaPastruar,
+                gjuhaPastruar
         );
 }
 }

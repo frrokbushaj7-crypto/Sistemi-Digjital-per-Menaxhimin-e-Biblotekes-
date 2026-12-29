@@ -42,6 +42,21 @@
                 maxlength="255"
                 placeholder="Shkruaj një pjesë të titullit">
 
+            <label for="gjuha">Gjuha</label>
+
+            <select id="gjuha" name="gjuha">
+                <option value="">Të gjitha gjuhët</option>
+
+                <option
+                    th:each="gjuhaOpsion : ${gjuhet}"
+                    th:value="${gjuhaOpsion}"
+                    th:text="${gjuhaOpsion}"
+                    th:selected="${#strings.equalsIgnoreCase(
+                        gjuhaOpsion, gjuhaZgjedhur
+                    )}">
+                </option>
+            </select>
+
             <button type="submit">Kërko</button>
 
             <a th:href="@{/katalogu}">Shfaq të gjithë librat</a>
@@ -77,8 +92,9 @@
         <p
             th:if="${#lists.isEmpty(librat)}"
             th:text="${#strings.isEmpty(kerkimi)
+                and #strings.isEmpty(gjuhaZgjedhur)
                 ? 'Aktualisht nuk ka libra në katalog.'
-                : 'Nuk u gjet asnjë libër për këtë kërkim.'}">
+                : 'Nuk u gjet asnjë libër për këto kritere.'}">
         </p>
 
         <table th:unless="${#lists.isEmpty(librat)}">

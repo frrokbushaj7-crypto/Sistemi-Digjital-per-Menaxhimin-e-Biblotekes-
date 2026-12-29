@@ -24,6 +24,7 @@ Funksionet e realizuara përmes ndërfaqes janë:
 - Regjistrimi dhe shfaqja e kopjeve fizike nga bibliotekari, me kod unik dhe destinim HUAZIM ose SHITJE.
 - Shfaqja në katalog e kopjeve të lira dhe numrit të përgjithshëm të kopjeve për huazim.
 - Kërkimi i librave sipas një pjese të titullit nga katalogu.
+- Filtrimi sipas gjuhës, i kombinuar me kërkimin sipas titullit.
 
 Janë përmirësuar formularët, butonat dhe navigimi.
 Statuset e rezervimeve dallohen me ngjyra.
@@ -215,8 +216,10 @@ Janë kryer prova manuale me shfletues dhe PowerShell:
 - Kontrolli i disponueshmërisë gjatë kërkesës, miratimit, dorëzimit dhe kthimit të librit.
 - Kërkimi sipas titullit, shfaqja e mesazhit kur nuk ka rezultate
   dhe rikthimi i katalogut të plotë.
+  - Filtrimi sipas gjuhës, kombinimi me titullin, trajtimi i rezultateve
+  bosh dhe pastrimi i të dy filtrave.
 
-Më dhjetor 2026, komanda `.\mvnw.cmd clean package` përfundoi
+Në dhjetor 2026, komanda `.\mvnw.cmd clean package` përfundoi
 me BUILD SUCCESS. Testi ekzistues contextLoads kaloi pa gabime.
 JAR-i i rindërtuar u nis dhe u kontrolluan katalogu, hyrja dhe
 lista e kopjeve. Provat shtesë dokumentohen në Raportin Teknik 4.
