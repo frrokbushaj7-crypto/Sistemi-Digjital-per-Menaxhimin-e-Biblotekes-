@@ -104,7 +104,7 @@
                     <th>Përmbledhja</th>
                     <th>Gjuha</th>
                     <th>Disponueshmëria</th>
-                    <th th:if="${bibliotekar}">Kopjet</th>
+                    <th th:if="${bibliotekar}">Veprimet</th>
                     <th th:if="${lexues}">Rezervimi</th>
                 </tr>
             </thead>
@@ -126,6 +126,12 @@
                     </td>
 
                     <td th:if="${bibliotekar}">
+                        <a
+                            class="butoni-kopjet"
+                            th:href="@{/librat/{id}/perditeso(id=${libri.libriId()})}">
+                            Përditëso
+                        </a>
+
                         <a
                             class="butoni-kopjet"
                             th:href="@{/librat/{id}/kopjet(id=${libri.libriId()})}">

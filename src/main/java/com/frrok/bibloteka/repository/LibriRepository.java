@@ -8,6 +8,7 @@ import java.util.Optional;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.frrok.bibloteka.model.Libri;
 import com.frrok.bibloteka.model.LibriKatalog;
@@ -20,6 +21,32 @@ public class LibriRepository {
     public LibriRepository(JdbcTemplate jdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;
     }
+
+    @Transactional
+        public Optional<Libri> perditeso(
+                int id,
+                String titulli,
+                String permbledhja,
+                String gjuha
+        ) {
+        String sql = """
+                UPDATE librat
+                SET titulli = ?,
+                        permbledhja = ?,
+                        gjuha = ?
+                WHERE libri_id = ?
+                """;
+
+        jdbcTemplate.update(
+                sql,
+                titulli,
+                permbledhja,
+                gjuha,
+                id
+        );
+
+        return gjejSipasId(id);
+        }
 
     public List<String> gjejGjuhet() {
     String sql = """

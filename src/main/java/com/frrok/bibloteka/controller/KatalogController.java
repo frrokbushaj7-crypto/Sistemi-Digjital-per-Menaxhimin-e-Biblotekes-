@@ -4,9 +4,14 @@ import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-
-import com.frrok.bibloteka.repository.LibriRepository;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.bind.annotation.RequestParam;
+
+
+import com.frrok.bibloteka.model.Libri;
+import com.frrok.bibloteka.repository.LibriRepository;
 
 @Controller
 public class KatalogController {
@@ -72,5 +77,21 @@ public class KatalogController {
         @GetMapping("/librat/shto")
         public String shfaqFormularinELibrit() {
             return "shto-librin";
+        }
+
+        @GetMapping("/librat/{id}/perditeso")
+        public String shfaqFormularinEPerditesimit(
+                @PathVariable("id") int id,
+                Model model
+        ) {
+        Libri libri = libriRepository.gjejSipasId(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Libri nuk ekziston."
+                ));
+
+        model.addAttribute("libri", libri);
+
+        return "perditeso-librin";
         }
 }

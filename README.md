@@ -14,7 +14,7 @@ Funksionet e realizuara përmes ndërfaqes janë:
 
 - Shfletimi publik i katalogut të librave.
 - Hyrja dhe dalja nga llogaria.
-- Shtimi i librave nga bibliotekari.
+- Shtimi dhe përditësimi i librave nga bibliotekari.
 - Kërkesa për rezervim nga lexuesi me abonim aktiv.
 - Shfaqja dhe miratimi i kërkesave nga bibliotekari.
 - Shfaqja e rezervimeve personale, statusit dhe afatit të marrjes.
@@ -40,7 +40,7 @@ Validimi dhe kontrolli i të drejtave zbatohen në backend.
 Për fazat e ardhshme mbeten regjistrimi publik dhe verifikimi real
 me email, zgjatjet,
 gjobat, njoftimet, pagesat, materialet digjitale, shitjet,
-donacionet dhe backup-i automatik. Përditësimi/fshirja e librave, filtrat dhe kërkimi sipas autorëve,
+donacionet dhe backup-i automatik. Fshirja e librave, filtrat dhe kërkimi sipas autorëve,
 personazheve, kapitujve e fragmenteve ende nuk janë implementuar.
 
 
@@ -131,6 +131,7 @@ Faqet kryesore janë:
 - `/lexuesi/huazimet` — huazimet personale të lexuesit.
 - `/bibliotekari/huazimet` — shfaqja e huazimeve dhe regjistrimi i kthimeve nga bibliotekari.
 - `/librat/{libriId}/kopjet` — shfaqja dhe shtimi i kopjeve fizike nga bibliotekari.
+- `/librat/{id}/perditeso` — përditësimi i librit nga bibliotekari.
 
 Endpoint-i `/api/librat` kthen listën e librave në format JSON.
 
@@ -170,6 +171,7 @@ Për ndaljen e aplikacionit përdorni Ctrl + C.
 | POST | `/api/huazimet/nga-rezervimi/{rezervimiId}` | Bibliotekar | 201, krijon huazimin; 404 ose 409 kur rezervimi nuk mund të përdoret |
 | POST | `/api/huazimet/{huazimiId}/kthe` | Bibliotekar | 200, regjistron kthimin; 404 kur mungon huazimi ose 409 kur kthimi nuk lejohet |
 | POST | `/api/librat/{libriId}/kopjet` | Bibliotekar | 201; validim 400; libër i munguar 404; kod i përsëritur 409 |
+| PUT | `/api/librat/{id}` | Bibliotekar | 200; validim 400; libër i munguar 404 |
 
 Shembull për `POST /api/librat`:
 
@@ -193,7 +195,7 @@ Për miratim përdorni ID-në e kthyer nga krijimi i rezervimit.
 Ndërfaqja përdor sesionin e krijuar pas hyrjes përmes formularit.
 Për testimin e API-së mbështetet edhe autentikimi HTTP Basic.
 
-Kërkesat POST kërkojnë tokenin CSRF dhe sesionin përkatës.
+Kërkesat POST dhe PUT kërkojnë tokenin CSRF dhe sesionin përkatës.
 Gjatë testimit me PowerShell, tokeni merret nga `/api/csrf`.
 Fusha `headerName` përcakton emrin e header-it që duhet dërguar.
 Roli i gabuar ose tokeni CSRF i pavlefshëm mund të japin 403.
@@ -214,10 +216,11 @@ Janë kryer prova manuale me shfletues dhe PowerShell:
 - Shtimi i kopjes nga formulari dhe refuzimi i kodit të përsëritur.
 - Ndalimi i qasjes së lexuesit në faqen e menaxhimit të kopjeve.
 - Kontrolli i disponueshmërisë gjatë kërkesës, miratimit, dorëzimit dhe kthimit të librit.
-- Kërkimi sipas titullit, shfaqja e mesazhit kur nuk ka rezultate
-  dhe rikthimi i katalogut të plotë.
-  - Filtrimi sipas gjuhës, kombinimi me titullin, trajtimi i rezultateve
-  bosh dhe pastrimi i të dy filtrave.
+- Kërkimi sipas titullit, shfaqja e mesazhit kur nuk ka rezultate dhe rikthimi i katalogut të plotë.
+- Filtrimi sipas gjuhës, kombinimi me titullin, trajtimi i rezultateve bosh dhe pastrimi i të dy filtrave.
+- Hapja e formularit me të dhënat ekzistuese dhe përditësimi i librit.
+- Refuzimi i titullit me vetëm hapësira gjatë përditësimit.
+- Refuzimi i qasjes së lexuesit në formularin e përditësimit.
 
 Në dhjetor 2026, komanda `.\mvnw.cmd clean package` përfundoi
 me BUILD SUCCESS. Testi ekzistues contextLoads kaloi pa gabime.

@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.PutMapping;
 
 import com.frrok.bibloteka.model.Libri;
 import com.frrok.bibloteka.model.LibriRequest;
@@ -38,6 +39,21 @@ public class LibriController {
     ) {
         return ResponseEntity.of(
                 libriRepository.gjejSipasId(id)
+        );
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Libri> perditesoLibrin(
+            @PathVariable("id") int id,
+            @Valid @RequestBody LibriRequest kerkesa
+    ) {
+        return ResponseEntity.of(
+                libriRepository.perditeso(
+                        id,
+                        kerkesa.titulli().strip(),
+                        kerkesa.permbledhja(),
+                        kerkesa.gjuha().strip()
+                )
         );
     }
 
