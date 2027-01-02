@@ -16,6 +16,10 @@
     <main>
         <h2>Hyrja në sistem</h2>
 
+        <p th:if="${param.verifikuar}" role="status">
+            Emaili u verifikua me sukses. Tash mund të hyni në llogari.
+        </p>
+
         <p th:if="${param.error}" role="alert">
             Emaili ose fjalëkalimi është i pasaktë,
             ose llogaria nuk është aktive.
@@ -48,6 +52,10 @@
 
             <button type="submit">Hyr</button>
         </form>
+
+        <p th:if="${param.verifikuar}" role="status">
+            Emaili u verifikua me sukses. Tash mund të hysh në llogari.
+        </p>
 
         <p>
             <a th:href="@{/katalogu}">Kthehu te katalogu</a>

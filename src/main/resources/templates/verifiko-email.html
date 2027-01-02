@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="sq" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+
+    <title>Verifiko emailin</title>
+    <link rel="stylesheet" th:href="@{/css/katalogu.css}">
+</head>
+<body>
+    <header>
+        <h1>Biblioteka digjitale</h1>
+        <p>Verifikimi i adresës së emailit</p>
+    </header>
+
+    <main>
+        <h2>Aktivizo llogarinë</h2>
+
+        <p
+            th:if="${gabimi != null}"
+            th:text="${gabimi}"
+            class="gabim-formulari"
+            role="alert">
+        </p>
+
+        <form
+            th:if="${gabimi == null}"
+            th:action="@{/verifiko-email}"
+            method="post">
+
+            <input
+                type="hidden"
+                name="token"
+                th:value="${token}">
+
+            <p>
+                Shtyp butonin për ta konfirmuar emailin
+                dhe për ta aktivizuar llogarinë.
+            </p>
+
+            <button type="submit">Aktivizo llogarinë</button>
+        </form>
+
+        <p>
+            <a th:href="@{/hyrja}">Hyr në llogari</a>
+        </p>
+    </main>
+</body>
+</html>

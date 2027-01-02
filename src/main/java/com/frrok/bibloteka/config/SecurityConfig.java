@@ -60,7 +60,11 @@ public class SecurityConfig {
     ) throws Exception {
 
         http.authorizeHttpRequests(auth -> auth
-                .requestMatchers("/error").permitAll()
+                .requestMatchers(
+                        "/error",
+                        "/regjistrimi",
+                        "/verifiko-email"
+                ).permitAll()
 
                 .requestMatchers(
                         HttpMethod.GET,

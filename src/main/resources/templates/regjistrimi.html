@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="sq" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Regjistrohu në bibliotekë</title>
+    <link rel="stylesheet" th:href="@{/css/katalogu.css}">
+</head>
+<body>
+    <header>
+        <h1>Biblioteka digjitale</h1>
+        <p>Krijo llogarinë tënde si lexues.</p>
+    </header>
+
+    <main>
+        <h2>Regjistrimi</h2>
+
+        <p>
+            Pas regjistrimit do të pranosh një email
+            për aktivizimin e llogarisë.
+        </p>
+
+        <p th:if="${param.derguar}" role="status">
+            Emaili i verifikimit u dërgua.
+            Kontrollo kutinë hyrëse dhe folderin Spam.
+        </p>
+
+        <p
+            th:if="${gabimi != null}"
+            th:text="${gabimi}"
+            class="gabim-formulari"
+            role="alert">
+        </p>
+
+        <form
+            th:action="@{/regjistrimi}"
+            th:object="${kerkesa}"
+            method="post">
+
+            <ul
+                th:if="${#fields.hasAnyErrors()}"
+                class="gabim-formulari"
+                role="alert">
+
+                <li
+                    th:each="gabim : ${#fields.allErrors()}"
+                    th:text="${gabim}">
+                </li>
+            </ul>
+
+            <div>
+                <label for="emri">Emri</label>
+                <input
+                    type="text"
+                    id="emri"
+                    name="emri"
+                    th:value="${kerkesa.emri()}"
+                    autocomplete="given-name"
+                    maxlength="100"
+                    required>
+            </div>
+
+            <div>
+                <label for="mbiemri">Mbiemri</label>
+                <input
+                    type="text"
+                    id="mbiemri"
+                    name="mbiemri"
+                    th:value="${kerkesa.mbiemri()}"
+                    autocomplete="family-name"
+                    maxlength="100"
+                    required>
+            </div>
+
+            <div>
+                <label for="email">Emaili</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    th:value="${kerkesa.email()}"
+                    autocomplete="email"
+                    maxlength="255"
+                    required>
+            </div>
+
+            <div>
+                <label for="fjalekalimi">Fjalëkalimi</label>
+                <input
+                    type="password"
+                    id="fjalekalimi"
+                    name="fjalekalimi"
+                    autocomplete="new-password"
+                    minlength="8"
+                    maxlength="72"
+                    required>
+            </div>
+
+            <div>
+                <label for="konfirmimiFjalekalimit">
+                    Konfirmo fjalëkalimin
+                </label>
+
+                <input
+                    type="password"
+                    id="konfirmimiFjalekalimit"
+                    name="konfirmimiFjalekalimit"
+                    autocomplete="new-password"
+                    minlength="8"
+                    maxlength="72"
+                    required>
+            </div>
+
+            <button type="submit">Regjistrohu</button>
+        </form>
+
+        <p>
+            <a th:href="@{/hyrja}">Hyr në llogari</a>
+        </p>
+
+        <a th:href="@{/katalogu}">Kthehu te katalogu</a>
+    </main>
+</body>
+</html>
